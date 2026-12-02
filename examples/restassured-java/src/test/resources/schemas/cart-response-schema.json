@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Cart response",
+  "type": "object",
+  "required": ["cartId", "subtotal", "discountTotal", "grandTotal", "appliedPromo", "promoRemovedReason"],
+  "properties": {
+    "cartId": { "type": "string" },
+    "subtotal": { "type": "number", "minimum": 0 },
+    "discountTotal": { "type": "number", "minimum": 0 },
+    "grandTotal": { "type": "number", "minimum": 0 },
+    "appliedPromo": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["code", "type", "value"],
+          "properties": {
+            "code": { "type": "string" },
+            "type": { "type": "string", "enum": ["PERCENT", "FIXED"] },
+            "value": { "type": "number" }
+          }
+        }
+      ]
+    },
+    "promoRemovedReason": { "type": ["string", "null"] }
+  }
+}
